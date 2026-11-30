@@ -574,3 +574,41 @@ function mountMobileLayout(){
 mobileLayout=mountMobileLayout();
 render();
 refreshModel();
+
+
+// Aether presentation feedback. Core state, model requests and BOM rules above are unchanged.
+{
+// Presentation only. Does not read secrets, change application state or call APIs.
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
+const form=document.querySelector('#chat-form'),messages=document.querySelector('#messages');
+let sendTimer;
+form.addEventListener('submit',()=>{
+ if(reduceMotion.matches||form.querySelector('[type="submit"]').disabled)return;
+ clearTimeout(sendTimer);form.classList.remove('sending-feedback');
+ requestAnimationFrame(()=>form.classList.add('sending-feedback'));
+ sendTimer=setTimeout(()=>form.classList.remove('sending-feedback'),450);
+},true);
+const progress=document.querySelector('#model-progress');
+if(progress&&!progress.querySelector('.material-wait-dots')){
+ const dots=document.createElement('span');dots.className='material-wait-dots';dots.setAttribute('aria-hidden','true');dots.innerHTML='<i></i><i></i><i></i>';progress.prepend(dots);
+}
+let lastSignature='';
+function animateLatest(){
+ const last=messages.lastElementChild;if(!last||last.classList.contains('intro-message'))return;
+ const signature=messages.children.length+':'+last.textContent;
+ if(signature===lastSignature)return;lastSignature=signature;
+ // Proposal layout is committed after the original render's immediate scroll.
+ // Follow only a newly rendered message, after its container has its final size.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{messages.scrollTop=messages.scrollHeight;}));
+ if(!reduceMotion.matches&&typeof last.animate==='function')last.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'});
+}
+new MutationObserver(animateLatest).observe(messages,{childList:true});
+const panel=document.querySelector('.chat-card');let frame=0,lightX=0;
+panel.addEventListener('pointermove',event=>{
+ if(reduceMotion.matches||!matchMedia('(hover:hover) and (min-width:901px)').matches)return;
+ const r=panel.getBoundingClientRect();lightX=((event.clientX-r.left)/r.width-.5)*18;
+ if(frame)return;frame=requestAnimationFrame(()=>{frame=0;panel.style.setProperty('--material-light-x',lightX.toFixed(2)+'px');});
+});
+panel.addEventListener('pointerleave',()=>panel.style.setProperty('--material-light-x','0px'));
+
+}
