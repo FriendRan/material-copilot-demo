@@ -6,7 +6,7 @@
 
 ### 当前选择：Render 免费静态前端 + 免费 Web Service
 
-正式体验地址：**[料知 Demo](https://material-copilot-demo-ui.onrender.com/)**。
+正式体验地址：**[料语 Demo](https://material-copilot-demo-ui.onrender.com/)**。
 
 前端为 Render Static Site，仅发布八个白名单 HTML/CSS/JS 文件，不依赖后端启动便可展示。后端继续使用原免费 Node.js 服务 `https://material-copilot-demo.onrender.com`，密钥仍只存于其运行环境；静态站点没有 DeepSeek 密钥。
 

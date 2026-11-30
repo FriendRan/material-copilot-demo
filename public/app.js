@@ -54,7 +54,7 @@ function renderMessages(){
   $('#workspace').classList.toggle('is-opening',state.messages.length===1&&state.messages[0]?.role==='assistant');
   $('#messages').innerHTML=state.messages.map((m,index)=>{
     const opening=index===0&&state.messages.length===1&&m.role==='assistant';
-    return `<div class="message ${m.role==='user'?'user':'assistant'}${opening?' intro-message':''}">${opening?boardArtwork:`<div class="avatar">${m.role==='user'?'你':actionIcon('chip')}</div>`}<div class="bubble">${opening?'<h3>你好，我是料知</h3>':''}${escape(m.text).replaceAll('\n','<br>')}<div class="message-meta">${m.role==='user'?'你':escape(m.source||'料知 · 自动助手')}${m.time?' · '+escape(m.time):''}</div>${m.role==='assistant'&&index>0?`<div class="feedback"><button data-feedback="${index}" data-value="yes" ${m.feedback?'disabled':''}>${m.feedback==='yes'?'✓ 已帮助到我':'有帮助'}</button><button data-feedback="${index}" data-value="no" ${m.feedback?'disabled':''}>${m.feedback==='no'?'已记录未解决':'未解决'}</button></div>`:''}</div></div>`;
+    return `<div class="message ${m.role==='user'?'user':'assistant'}${opening?' intro-message':''}">${opening?boardArtwork:`<div class="avatar">${m.role==='user'?'你':actionIcon('chip')}</div>`}<div class="bubble">${opening?'<h3>你好，我是料语</h3>':''}${escape(m.text).replaceAll('\n','<br>')}<div class="message-meta">${m.role==='user'?'你':escape(m.source||'料语 · 自动助手')}${m.time?' · '+escape(m.time):''}</div>${m.role==='assistant'&&index>0?`<div class="feedback"><button data-feedback="${index}" data-value="yes" ${m.feedback?'disabled':''}>${m.feedback==='yes'?'✓ 已帮助到我':'有帮助'}</button><button data-feedback="${index}" data-value="no" ${m.feedback?'disabled':''}>${m.feedback==='no'?'已记录未解决':'未解决'}</button></div>`:''}</div></div>`;
   }).join('');
   if(state.pending){const wrap=document.createElement('div');wrap.className='clarification';['问参数','报参数','问替代料','要出单'].forEach(label=>{const button=document.createElement('button');button.textContent=label;button.onclick=()=>{const pending=state.pending,engine=state.pendingEngine;delete state.pending;delete state.pendingEngine;if(engine==='deepseek'){send(`我确认刚才的意图是“${label}”，原话是：${pending}`);}else{message('user',label);respond(pending,label==='问替代料'?'查替料':label);}};wrap.append(button);});$('#messages').append(wrap);}
   $('#messages').scrollTop=$('#messages').scrollHeight;
@@ -227,7 +227,7 @@ function renderModel(){
   $('#parameter-proposal').classList.toggle('hidden',!proposal);
   if(!proposal)$('#parameter-proposal').replaceChildren();
   if(proposal){
-    $('#parameter-proposal').innerHTML='<strong>请确认本次需求变更</strong><p>确认后才写入右侧清单。</p>'+Object.entries(proposal.updates).map(([key,value])=>`<div>${escape(fields[key])}：<span>${escape(state.params[key]||'未填写')}</span> → <b>${escape(value)}</b></div>`).join('')+proposal.clear.map(key=>`<div>${escape(fields[key])}：${escape(state.params[key])} → <b>清空，重新确认</b></div>`).join('')+'<div class="actions"><button id="confirm-params" class="primary" type="button">确认更新</button><button id="reject-params" class="text-button" type="button">暂不修改</button></div>';
+    $('#parameter-proposal').innerHTML='<strong>请确认本次需求变更</strong><p>确认后更新需求清单。</p>'+Object.entries(proposal.updates).map(([key,value])=>`<div>${escape(fields[key])}：<span>${escape(state.params[key]||'未填写')}</span> → <b>${escape(value)}</b></div>`).join('')+proposal.clear.map(key=>`<div>${escape(fields[key])}：${escape(state.params[key])} → <b>清空，重新确认</b></div>`).join('')+'<div class="actions"><button id="confirm-params" class="primary" type="button">确认更新</button><button id="reject-params" class="text-button" type="button">暂不修改</button></div>';
     $('#confirm-params').onclick=()=>{try{const previous={...state.params};state.params=applyProposal(state.params,state.proposal);recordParams(previous,state.params);delete state.proposal;state.updatedAt=new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'});const missing=Object.keys(fields).find(k=>!state.params[k]);message('assistant',missing?'已确认更新。接下来请补充'+fields[missing]+'。':'需求已确认更新。请核对 BOM，异常修复后可导出需求单。');state.messages.at(-1).source='系统 · 参数确认';render();}catch(error){delete state.proposal;render();toast(error.message);}};
     $('#reject-params').onclick=()=>{delete state.proposal;message('assistant','本次建议未应用，保留原有需求。你可以继续说明希望怎样修改。');state.messages.at(-1).source='系统 · 参数确认';render();};
   }
@@ -346,7 +346,7 @@ function syncShell(){
   $('#current-view-name').textContent=({workspace:'智能客服','bom-view':'BOM 校验',about:'项目说明',knowledge:'辅助问答'})[document.body.dataset.view]||'需求对话';
   $('.mode').dataset.status=$('#model-mode').value==='rules'?'offline':modelInfo.loading?'connecting':modelInfo.configured?'ready':'unavailable';
   const compact=matchMedia('(max-width:900px)').matches,entry=$('#human-support');
-  if(compact&&document.body.dataset.view==='workspace')$('#current-view-name').textContent='料知 · 智能客服';
+  if(compact&&document.body.dataset.view==='workspace')$('#current-view-name').textContent='料语 · 智能客服';
   const destination=compact?$('header'):$('.sidebar-footer');
   if(entry.parentElement!==destination)destination.append(entry);
   if(!compact&&document.body.classList.contains('navigation-open'))setNavigation(false,false);
@@ -551,7 +551,7 @@ function mountMobileLayout(){
       if(form.parentElement!==dock)dock.append(tools,form,privacy);
       if(toggle.parentElement!==tools)tools.prepend(toggle);
       if(settings.parentElement!==$('.sidebar-footer'))$('.sidebar-footer').prepend(settings);
-      if(document.body.dataset.view==='workspace')$('#current-view-name').textContent='料知';
+      if(document.body.dataset.view==='workspace')$('#current-view-name').textContent='料语';
       caption.textContent='工业物料智能客服';
       privacy.textContent='仅将必要需求信息发送给 DeepSeek';input.placeholder='说说你的物料问题或打样需求…';
       const expanded=panel.dataset.expanded==='true'&&document.body.dataset.view==='workspace';
