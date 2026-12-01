@@ -1792,3 +1792,52 @@ body.app-shell.skin-mineral{
  .app-shell.skin-mineral .issues{margin-inline:16px}
  .app-shell.skin-mineral .mobile-message-fade:before{background:linear-gradient(to bottom,#edf0f600,#eaf0f8e0 80%,#eaf0f8)}
 }
+
+/* Existing Aether palette and layout; guidance is confined to the information view. */
+.app-shell.skin-mineral .demo-guide{padding:28px 30px;margin-bottom:24px;background:#ffffff8c;border:1px solid #ffffffd9;border-radius:20px;box-shadow:inset 0 1px 0 #fff}
+.app-shell.skin-mineral .guide-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.app-shell.skin-mineral .guide-heading h2{font-size:23px;line-height:1.4;letter-spacing:-.3px;margin:0 0 8px}
+.app-shell.skin-mineral .guide-heading p{margin:0;max-width:720px;font-size:15px;line-height:1.8;color:var(--muted)}
+.app-shell.skin-mineral .guide-duration{flex:none;color:#4f5e73;font-size:14px;padding-top:5px;white-space:nowrap}
+.app-shell.skin-mineral .guide-steps{list-style:none;margin:0;padding:0}
+.app-shell.skin-mineral .guide-steps>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid #d8dce6b3}
+.app-shell.skin-mineral .guide-steps>li:last-child{border-bottom:0;padding-bottom:12px}
+.app-shell.skin-mineral .guide-phase strong{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.app-shell.skin-mineral .guide-phase span{font-size:13px;color:var(--muted)}
+.app-shell.skin-mineral .guide-step-content>p{font-size:16px;line-height:1.8;margin:0;color:#414b5b}
+.app-shell.skin-mineral .guide-observe{font-size:14px!important;color:var(--muted)!important;margin-top:6px!important}
+.app-shell.skin-mineral .guide-actions{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.app-shell.skin-mineral .guide-actions .secondary{font-size:14px;min-height:38px;padding:7px 14px;background:#ffffffe0;border-color:#d6deeb;box-shadow:inset 0 1px 0 #fff}
+.app-shell.skin-mineral .guide-actions .text-button{font-size:14px;min-height:38px;padding-inline:0;color:#195ca8}
+.app-shell.skin-mineral .guide-scope-note{font-size:14px;line-height:1.85;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+.app-shell.skin-mineral .bom-explanation{margin:0 24px 18px;padding:16px 18px;background:#edf3fc80;border-left:2px solid #a9bfdc;border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+.app-shell.skin-mineral .bom-explanation-heading{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:baseline;margin:0 0 9px!important}
+.app-shell.skin-mineral .bom-explanation-heading strong{font-size:15px;font-weight:600;color:#293d55}
+.app-shell.skin-mineral #bom-explanation-count{font-size:14px;color:#5a687b}
+.app-shell.skin-mineral .bom-explanation p{margin:7px 0;font-size:14px;line-height:1.85;color:#4e5d70}
+.app-shell.skin-mineral .bom-explanation p>b{font-weight:600;color:#354b65}
+.app-shell.skin-mineral #bom-explanation-status{margin-bottom:0;color:#35724f}
+.app-shell.skin-mineral .bom-explanation.has-blocker #bom-explanation-status{color:#80531c}
+@media(min-width:1100px){
+ .app-shell.skin-mineral .guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+ .app-shell.skin-mineral .guide-steps>li{grid-template-columns:1fr;gap:9px;padding:18px 0;align-content:start}
+ .app-shell.skin-mineral .guide-steps>li:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+ .app-shell.skin-mineral .guide-phase{display:flex;align-items:baseline;gap:12px}
+ .app-shell.skin-mineral .guide-phase strong{margin:0}
+ .app-shell.skin-mineral .guide-step-content>p{line-height:1.65}
+ .app-shell.skin-mineral .guide-scope-note{margin-top:18px;padding-top:14px;line-height:1.75}
+}
+@media(max-width:600px){
+ .app-shell.skin-mineral .demo-guide{padding:22px 18px;margin-bottom:18px;border-radius:18px}
+ .app-shell.skin-mineral .guide-heading{gap:12px;flex-wrap:wrap;padding-bottom:16px}
+ .app-shell.skin-mineral .guide-heading h2{font-size:22px}
+ .app-shell.skin-mineral .guide-heading p{font-size:15px}
+ .app-shell.skin-mineral .guide-duration{padding-top:0;font-size:13px}
+ .app-shell.skin-mineral .guide-steps>li{grid-template-columns:1fr;gap:10px;padding:20px 0}
+ .app-shell.skin-mineral .guide-phase{display:flex;align-items:baseline;gap:12px}
+ .app-shell.skin-mineral .guide-phase strong{margin:0}
+ .app-shell.skin-mineral .guide-step-content>p{font-size:15px}
+ .app-shell.skin-mineral .guide-actions{gap:8px 14px}
+ .app-shell.skin-mineral .guide-actions .secondary,.app-shell.skin-mineral .guide-actions .text-button{min-height:42px}
+ .app-shell.skin-mineral .bom-explanation{margin:0 16px 16px;padding:14px}
+}

@@ -2,7 +2,7 @@ import {fields,sampleRows,extract,classify,mergeBom,parseCsv,csvCell,makeOrder} 
 import {handoffReason,buildHandoff,handoffChanged} from './handoff.js';
 import {makeProposal,applyProposal} from './proposals.js';
 import {connectBackend,waitForConnection} from './connection.js';
-import {intentLabels,routeActions,mergeExample,anomalyExample,repairedAnomaly} from './showcase.js';
+import {intentLabels,routeActions,mergeExample,anomalyExample,repairedAnomaly,renderBomExplanation,initDemoGuide} from './showcase.js';
 const $=selector=>document.querySelector(selector);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const welcome={role:'assistant',text:'工艺、物料、打样需求，都可以直接问。\n说出你的问题，我们一起理清下一步。'};
@@ -81,6 +81,7 @@ function render(){
   $('#bom-caption').textContent=state.bomDemo==='merge'?'构造示例：第 1、2 行同型号同封装合并；第 3 行封装不同，独立保留。':state.bomDemo==='anomalies'?'构造示例：重复位号、型号封装不匹配、数量缺失。可手动修改或应用示例修复。':'仅展示已配置规则，不代表真实规格书认证。';
   $('#export').disabled=complete<5||result.issues.length>0||modelBusy||Boolean(state.proposal);
   $('#export-status').textContent=modelBusy?'正在理解本次需求，请等待完成后再出单。':state.proposal?'有待确认的参数变更，请确认或选择暂不修改后再出单。':complete<5?`还缺 ${5-complete} 项打样参数，请先在对话中补齐。`:result.issues.length?`打样参数已齐全，尚有 ${result.issues.length} 项 BOM 异常待处理。`:`需求已就绪：${state.params.quantity} 块板，${result.merged.length} 类物料，共 ${result.inputTotal*Number(state.params.quantity)} 个元件。`;
+  renderBomExplanation(document,state.rows,state.params,result,Boolean(state.proposal));
   renderMessages();renderSupport();renderModel();renderRouting();syncShell();updateExampleSelection();positionOpenPanels();save();
 }
 function respond(text,forced){
@@ -343,7 +344,7 @@ function syncShell(){
   $('#sidebar-demand-next').textContent=collecting?(next?`下一项补充：${fields[next]}`:'参数已齐全，可以核对 BOM'):'物料问题 · 需求协助';
   $('#toggle-params').setAttribute('aria-label',`${$('#toggle-params').getAttribute('aria-expanded')==='true'?'收起':'查看'}已确认需求清单，已确认 ${complete} / 5 项`);
   $('#toggle-params').hidden=document.body.dataset.view!=='workspace';
-  $('#current-view-name').textContent=({workspace:'智能客服','bom-view':'BOM 校验',about:'项目说明',knowledge:'辅助问答'})[document.body.dataset.view]||'需求对话';
+  $('#current-view-name').textContent=({workspace:'智能客服','bom-view':'BOM 校验',about:'演示与职责',knowledge:'辅助问答'})[document.body.dataset.view]||'需求对话';
   $('.mode').dataset.status=$('#model-mode').value==='rules'?'offline':modelInfo.loading?'connecting':modelInfo.configured?'ready':'unavailable';
   const compact=matchMedia('(max-width:900px)').matches,entry=$('#human-support');
   if(compact&&document.body.dataset.view==='workspace')$('#current-view-name').textContent='料语 · 智能客服';
@@ -612,3 +613,13 @@ panel.addEventListener('pointermove',event=>{
 panel.addEventListener('pointerleave',()=>panel.style.setProperty('--material-light-x','0px'));
 
 }
+
+initDemoGuide(document,{
+ fillPrompt(text){
+  if(modelBusy){toast('正在处理当前需求，请稍候再选择演示示例');return;}
+  if(state.proposal){showView('workspace');toast('请先确认或暂不修改当前参数建议，再选择示例');return;}
+  const apply=()=>{showView('workspace');$('#chat-input').value=text;state.composer=text;$('#chat-input').dispatchEvent(new Event('input',{bubbles:true}));updateExampleSelection();save();$('#chat-input').scrollIntoView({behavior:'auto',block:'nearest'});$('#chat-input').focus({preventScroll:true});};
+  if($('#chat-input').value.trim()&&$('#chat-input').value!==text)confirmAction('替换当前输入草稿？','已确认需求和对话保留，仅替换尚未发送的文字。','替换草稿',apply);else apply();
+ },
+ loadBom:kind=>loadBomExample(kind)
+});

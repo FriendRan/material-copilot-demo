@@ -24,8 +24,9 @@ export async function mount({seed={},reply,live=false,configFetch,confirmations=
   win.document.body.className=html.match(/<body[^>]*class="([^"]*)"/)?.[1]||'';
   const bodyView=html.match(/<body[^>]*data-view="([^"]*)"/)?.[1];if(bodyView)win.document.body.dataset.view=bodyView;
   win.confirm=()=>true;win.structuredClone=structuredClone;
-  const nativeShowModal=win.HTMLDialogElement.prototype.showModal;
+  const nativeShowModal=win.HTMLDialogElement.prototype.showModal.__testNativeShowModal||win.HTMLDialogElement.prototype.showModal;
   win.HTMLDialogElement.prototype.showModal=function(){nativeShowModal.call(this);if(this.id==='confirmation-dialog'&&confirmations==='auto')this.querySelector(win.confirm(this.querySelector('#confirmation-description').textContent)?'#accept-confirmation':'#cancel-confirmation').click();};
+  win.HTMLDialogElement.prototype.showModal.__testNativeShowModal=nativeShowModal;
   win.AbortController=AbortController;
   win.HTMLElement.prototype.scrollIntoView=function(){this.__scrolled=true;};
   const requests=[],downloads=[];const blobs=new Map();
