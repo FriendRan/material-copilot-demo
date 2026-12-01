@@ -1841,3 +1841,81 @@ body.app-shell.skin-mineral{
  .app-shell.skin-mineral .guide-actions .secondary,.app-shell.skin-mineral .guide-actions .text-button{min-height:42px}
  .app-shell.skin-mineral .bom-explanation{margin:0 16px 16px;padding:14px}
 }
+
+/* Local typography preview. No layout, colour, data or interaction changes. */
+body.app-shell.skin-mineral{
+ --type-ui:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-family:var(--type-ui);font-weight:400;
+}
+.app-shell.skin-mineral :is(button,input,textarea,select,summary){font-family:var(--type-ui)}
+.app-shell.skin-mineral :is(p,li,td,input,textarea){font-weight:400}
+.app-shell.skin-mineral :is(h1,h2,h3){font-weight:500;letter-spacing:0;line-height:1.5}
+.app-shell.skin-mineral .brand{font-weight:600;letter-spacing:0}
+.app-shell.skin-mineral .brand small{font-weight:400}
+.app-shell.skin-mineral .intro-message h3{font-weight:500;letter-spacing:0;line-height:1.4}
+.app-shell.skin-mineral .assistant.intro-message .bubble{font-weight:400;line-height:1.9}
+.app-shell.skin-mineral .assistant:not(.intro-message) .bubble,
+.app-shell.skin-mineral .user .bubble{font-weight:400;line-height:1.85}
+.app-shell.skin-mineral #chat-input{font-weight:400;line-height:1.8}
+.app-shell.skin-mineral :is(.service-heading strong,.shell-sidebar .nav.active,.primary,.guide-phase strong){font-weight:500}
+.app-shell.skin-mineral :is(.workspace-heading p,.page-heading p,.about-copy p,.about-copy li,.knowledge-entry p){font-weight:400;line-height:1.85}
+.app-shell.skin-mineral .guide-heading h2{font-weight:500;letter-spacing:0;line-height:1.5}
+.app-shell.skin-mineral .guide-heading p,.app-shell.skin-mineral .guide-step-content>p{font-weight:400;line-height:1.85}
+.app-shell.skin-mineral .guide-scope-note{font-weight:400;line-height:1.85}
+.app-shell.skin-mineral :is(.guide-duration,.guide-phase span,.guide-actions button){font-weight:400}
+.app-shell.skin-mineral :is(.param-row,.param-note,.parameter-history,.parameter-proposal>p){line-height:1.8}
+.app-shell.skin-mineral .param-row strong{font-weight:500}
+.app-shell.skin-mineral .parameter-proposal>strong{font-weight:500;line-height:1.6}
+.app-shell.skin-mineral .parameter-proposal>div:not(.actions)>b{font-weight:500}
+.app-shell.skin-mineral :is(.table-label,.bom-explanation-heading strong,.bom-explanation p>b){font-weight:500;letter-spacing:0}
+.app-shell.skin-mineral .bom-explanation p{font-weight:400;line-height:1.9}
+.app-shell.skin-mineral :is(td,td input,.param-row strong,.parameter-proposal>div:not(.actions)>b){font-variant-numeric:tabular-nums}
+.app-shell.skin-mineral th{font-weight:500;line-height:1.65}
+.app-shell.skin-mineral td,.app-shell.skin-mineral td input{font-weight:400;line-height:1.7}
+.app-shell.skin-mineral #support-dialog .support-heading h2,
+.app-shell.skin-mineral .confirmation-dialog .surface-heading h2{font-weight:500;line-height:1.5;letter-spacing:0}
+.app-shell.skin-mineral :is(.support-subtitle,.handoff-description,.handoff-preview,.confirmation-dialog p){font-weight:400;line-height:1.85}
+@media(max-width:600px){
+ .app-shell.skin-mineral .intro-message h3{line-height:1.5}
+ .app-shell.skin-mineral .assistant.intro-message .bubble{line-height:1.9}
+ .app-shell.skin-mineral .guide-step-content>p{line-height:1.85}
+}
+
+/* Welcome state only. The conversation, keyboard state machine and data views retain their layouts. */
+.app-shell.skin-mineral #workspace.is-opening .intro-message{position:relative;display:block;text-align:left;max-width:none}
+.app-shell.skin-mineral #workspace.is-opening .intro-message .board-art{position:absolute;left:0;top:6px;width:44px;height:44px;padding:10px;margin:0;border-radius:15px}
+.app-shell.skin-mineral #workspace.is-opening .intro-message .bubble{width:100%;max-width:none;padding:0 0 0 60px;text-wrap:initial}
+.app-shell.skin-mineral #workspace.is-opening .intro-message h3{font-weight:600;line-height:1.4;margin:0 0 16px;letter-spacing:-.3px}
+.app-shell.skin-mineral #workspace.is-opening .quick-actions>.example-question .question-text{display:inline}
+.app-shell.skin-mineral #workspace.is-opening .quick-actions>.example-question .question-compact{display:none}
+.app-shell.skin-mineral #workspace.is-opening .quick-actions .example-question{white-space:normal;text-align:left;line-height:1.6}
+@media(min-width:601px){
+ .app-shell.skin-mineral #workspace.is-opening .work-grid>.chat-card .messages{flex:0 0 auto;contain:none;min-height:0;max-height:none;width:calc(100% - 96px);max-width:800px;align-self:center;align-items:flex-start;justify-content:flex-start;padding:0 0 40px;overflow:visible}
+ .app-shell.skin-mineral #workspace.is-opening .quick-actions{width:calc(100% - 96px);max-width:800px;padding:0 0 0 60px;margin:0 auto 18px;gap:8px;justify-content:flex-start;align-items:center}
+ .app-shell.skin-mineral #workspace.is-opening .quick-label{width:100%;margin:0 0 2px;font-size:14px;text-align:left}
+ .app-shell.skin-mineral #workspace.is-opening #chat-form{width:calc(100% - 96px);max-width:800px}
+}
+@media(max-width:600px){
+ .app-shell.skin-mineral #workspace.is-opening .intro-message .board-art{top:2px;width:36px;height:36px;padding:8px;border-radius:13px}
+ .app-shell.skin-mineral #workspace.is-opening .intro-message .bubble{padding:0}
+ .app-shell.skin-mineral #workspace.is-opening .intro-message h3{padding-left:48px;font-size:28px;line-height:1.5;margin-bottom:20px}
+ .app-shell.skin-mineral #workspace.is-opening .quick-actions .example-question{padding:10px 14px;gap:8px;min-height:44px;max-width:100%;flex-basis:auto}
+ .app-shell.skin-mineral #workspace.is-opening .quick-actions>.example-question:not(:first-of-type) .ui-icon{display:none}
+ .app-shell.skin-mineral #workspace.is-opening .quick-actions .example-question:first-of-type{flex-basis:100%;width:max-content;max-width:max-content}
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .work-grid>.chat-card .messages{flex:0 0 auto;contain:none;min-height:0;max-height:none;overflow:visible;padding:0 24px 24px;margin-top:clamp(72px,16svh,136px)}
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .quick-actions{flex:none;max-height:none;overflow:visible;margin:auto 24px clamp(40px,7svh,64px);padding:0;gap:8px;justify-content:flex-start}
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .quick-label{width:100%;margin:0 0 6px}
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .mobile-composer-dock{margin-top:0}
+}
+/* Keep the welcome at its resting origin as the existing fade starts. The
+   available viewport then releases this space when the real keyboard rises. */
+@media(max-width:600px) and (min-height:641px){
+ .app-shell.skin-mineral #workspace.is-opening.is-editing .work-grid>.chat-card .messages{margin-top:clamp(0px,calc(var(--mobile-viewport-height,100svh) - 640px),136px);padding:0 24px 24px}
+ .app-shell.skin-mineral #workspace.is-opening.is-editing .quick-actions{margin-top:auto;margin-bottom:clamp(0px,calc(var(--mobile-viewport-height,100svh) - 784px),64px)}
+ .app-shell.skin-mineral #workspace.is-opening.is-editing .mobile-composer-dock{margin-top:0}
+}
+@media(max-width:600px) and (max-height:640px){
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .work-grid>.chat-card .messages{margin-top:28px;padding-top:0;padding-bottom:18px}
+ .app-shell.skin-mineral #workspace.is-opening:not(.is-editing) .quick-actions{margin-top:0;margin-bottom:24px}
+ .app-shell.skin-mineral #workspace.is-opening .intro-message h3{font-size:26px}
+}
